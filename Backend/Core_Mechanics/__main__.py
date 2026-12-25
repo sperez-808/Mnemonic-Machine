@@ -5,7 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 
-from .grover import run_grover
+from .grover_simulation import run_grover
 
 
 def main() -> None:
