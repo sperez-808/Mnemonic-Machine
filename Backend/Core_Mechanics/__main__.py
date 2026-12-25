@@ -1,30 +1,26 @@
-## Command-line entry point for the first Grover learning slice
-
-from __future__ import annotations
-
+## Command-line entry point for the Grover laboratory
 import argparse
 import json
 
 from .grover_simulation import run_grover
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(description="Run a two-qubit Grover simulation.")
-    parser.add_argument("--target", default="11", help="marked state: 00, 01, 10, or 11")
+def main():
+    parser = argparse.ArgumentParser(description="Run a Grover search simulation.")
+    parser.add_argument("--target", default="11")
     parser.add_argument("--shots", type=int, default=1024)
-    parser.add_argument("--one-qubit-error", type=float, default=0.01)
-    parser.add_argument("--two-qubit-error", type=float, default=0.05)
-    parser.add_argument("--seed", type=int, default=None)
+    parser.add_argument("--one-qubit-error", type=float, default=.01)
+    parser.add_argument("--two-qubit-error", type=float, default=.05)
+    parser.add_argument("--readout-error", type=float, default=0)
+    parser.add_argument("--iterations", type=int, default=1)
+    parser.add_argument("--seed", type=int)
     args = parser.parse_args()
-
-    result = run_grover(
-        target=args.target,
-        shots=args.shots,
-        one_qubit_error=args.one_qubit_error,
-        two_qubit_error=args.two_qubit_error,
-        seed=args.seed,
-    )
-    print(json.dumps(result, indent=2))
+    try:
+        result = run_grover(args.target, args.shots, args.one_qubit_error,
+                            args.two_qubit_error, args.seed, args.iterations, args.readout_error)
+    except ValueError as exc:
+        parser.error(str(exc))
+    print(json.dumps(result))
 
 
 if __name__ == "__main__":
