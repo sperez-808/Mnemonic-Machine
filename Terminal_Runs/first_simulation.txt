@@ -1,0 +1,92 @@
+Last login: Thu Dec 10 02:31:51 on ttys001
+shuperez@Shus-Air ~ % git clone https://github.com/sperez-808/Mnemonic-Machine.git
+Cloning into 'Mnemonic-Machine'...
+remote: Enumerating objects: 50, done.
+remote: Counting objects: 100% (50/50), done.
+remote: Compressing objects: 100% (44/44), done.
+remote: Total 50 (delta 16), reused 0 (delta 0), pack-reused 0 (from 0)
+Receiving objects: 100% (50/50), 14.97 KiB | 2.50 MiB/s, done.
+Resolving deltas: 100% (16/16), done.
+shuperez@Shus-Air ~ % cd Mnemonic-Machine/Backend
+shuperez@Shus-Air Backend % python3 -m venv .venv
+shuperez@Shus-Air Backend % source .venv/bin/activate
+(.venv) shuperez@Shus-Air Backend % python -m pip install -r requirements.txt
+Collecting qiskit<3.0,>=2.0 (from -r requirements.txt (line 1))
+  Downloading qiskit-2.6.3-cp310-abi3-macosx_11_0_arm64.whl.metadata (14 kB)
+Collecting qiskit-aer<1.0,>=0.16 (from -r requirements.txt (line 2))
+  Downloading qiskit_aer-0.18.4-cp313-cp313-macosx_11_0_arm64.whl.metadata (8.7 kB)
+Collecting numpy<3,>=2.0 (from qiskit<3.0,>=2.0->-r requirements.txt (line 1))
+  Downloading numpy-2.5.5-cp313-cp313-macosx_14_0_arm64.whl.metadata (6.6 kB)
+Collecting scipy>=1.14 (from qiskit<3.0,>=2.0->-r requirements.txt (line 1))
+  Using cached scipy-1.18.1-cp313-cp313-macosx_14_0_arm64.whl.metadata (62 kB)
+Collecting rustworkx>=0.15.0 (from qiskit<3.0,>=2.0->-r requirements.txt (line 1))
+  Using cached rustworkx-0.18.1-cp310-abi3-macosx_11_0_arm64.whl.metadata (10 kB)
+Collecting dill>=0.3 (from qiskit<3.0,>=2.0->-r requirements.txt (line 1))
+  Using cached dill-0.4.1-py3-none-any.whl.metadata (10 kB)
+Collecting stevedore>=3.0.0 (from qiskit<3.0,>=2.0->-r requirements.txt (line 1))
+  Downloading stevedore-5.10.0-py3-none-any.whl.metadata (2.3 kB)
+Collecting typing-extensions (from qiskit<3.0,>=2.0->-r requirements.txt (line 1))
+  Using cached typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting psutil>=5 (from qiskit-aer<1.0,>=0.16->-r requirements.txt (line 2))
+  Using cached psutil-7.2.2-cp36-abi3-macosx_11_0_arm64.whl.metadata (22 kB)
+Collecting python-dateutil>=2.8.0 (from qiskit-aer<1.0,>=0.16->-r requirements.txt (line 2))
+  Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting tzdata (from python-dateutil>=2.8.0->qiskit-aer<1.0,>=0.16->-r requirements.txt (line 2))
+  Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Downloading qiskit-2.6.3-cp310-abi3-macosx_11_0_arm64.whl (9.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.1/9.1 MB 19.6 MB/s  0:00:00
+Downloading qiskit_aer-0.18.4-cp313-cp313-macosx_11_0_arm64.whl (2.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 12.1 MB/s  0:00:00
+Downloading numpy-2.5.5-cp313-cp313-macosx_14_0_arm64.whl (5.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.5/5.5 MB 46.0 MB/s  0:00:00
+Using cached dill-0.4.1-py3-none-any.whl (120 kB)
+Using cached psutil-7.2.2-cp36-abi3-macosx_11_0_arm64.whl (129 kB)
+Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+Using cached rustworkx-0.18.1-cp310-abi3-macosx_11_0_arm64.whl (2.1 MB)
+Using cached scipy-1.18.1-cp313-cp313-macosx_14_0_arm64.whl (20.5 MB)
+Downloading stevedore-5.10.0-py3-none-any.whl (56 kB)
+Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Installing collected packages: tzdata, typing-extensions, stevedore, psutil, numpy, dill, scipy, rustworkx, python-dateutil, qiskit, qiskit-aer
+Successfully installed dill-0.4.1 numpy-2.5.5 psutil-7.2.2 python-dateutil-4.0.0 qiskit-2.6.3 qiskit-aer-0.18.4 rustworkx-0.18.1 scipy-1.18.1 stevedore-5.10.0 typing-extensions-4.16.0 tzdata-2026.6
+
+[notice] A new release of pip is available: 25.2 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+(.venv) shuperez@Shus-Air Backend % python -m Core_Mechanics --target 11 --shots 1024 --one-qubit-error 0.01 --two-qubit-error 0.05
+{
+  "algorithm": "grover",
+  "target": "11",
+  "shots": 1024,
+  "noise": {
+    "model": "depolarizing",
+    "one_qubit_error": 0.01,
+    "two_qubit_error": 0.05
+  },
+  "circuit": "     \u250c\u2500\u2500\u2500\u2510   \u250c\u2500\u2500\u2500\u2510\u250c\u2500\u2500\u2500\u2510   \u250c\u2500\u2500\u2500\u2510\u250c\u2500\u2500\u2500\u2510\u250c\u2500\u2510   \nq_0: \u2524 H \u251c\u2500\u25a0\u2500\u2524 H \u251c\u2524 X \u251c\u2500\u25a0\u2500\u2524 X \u251c\u2524 H \u251c\u2524M\u251c\u2500\u2500\u2500\n     \u251c\u2500\u2500\u2500\u2524 \u2502 \u251c\u2500\u2500\u2500\u2524\u251c\u2500\u2500\u2500\u2524 \u2502 \u251c\u2500\u2500\u2500\u2524\u251c\u2500\u2500\u2500\u2524\u2514\u2565\u2518\u250c\u2500\u2510\nq_1: \u2524 H \u251c\u2500\u25a0\u2500\u2524 H \u251c\u2524 X \u251c\u2500\u25a0\u2500\u2524 X \u251c\u2524 H \u251c\u2500\u256b\u2500\u2524M\u251c\n     \u2514\u2500\u2500\u2500\u2518   \u2514\u2500\u2500\u2500\u2518\u2514\u2500\u2500\u2500\u2518   \u2514\u2500\u2500\u2500\u2518\u2514\u2500\u2500\u2500\u2518 \u2551 \u2514\u2565\u2518\nc: 2/\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2569\u2550\u2550\u2569\u2550\n                                     0  1 ",
+  "ideal": {
+    "counts": {
+      "11": 1024
+    },
+    "probabilities": {
+      "00": 0.0,
+      "01": 0.0,
+      "10": 0.0,
+      "11": 1.0
+    }
+  },
+  "noisy": {
+    "counts": {
+      "01": 50,
+      "00": 29,
+      "10": 55,
+      "11": 890
+    },
+    "probabilities": {
+      "00": 0.0283203125,
+      "01": 0.048828125,
+      "10": 0.0537109375,
+      "11": 0.869140625
+    }
+  }
+}
+(.venv) shuperez@Shus-Air Backend % 
