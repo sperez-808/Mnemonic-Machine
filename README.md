@@ -106,6 +106,43 @@ The simulator supports depolarizing gate noise and independent symmetric readout
 
 See [Studio Investigations](STUDIO_SCENARIOS.md) for tutorials, controls, and scenario instructions.
 
+## Mnemonic Studio Gallery
+
+### Studio Overview
+
+![Mnemonic Studio circuit overview](docs/images/Studio_Overview.png)
+
+The Studio displays a step-by-step visualization of Grover's algorithm.
+This example shows a four-qubit search for the marked state `1010`,
+with three Grover iterations and the diffuser stage highlighted.
+The outcomes panel compares the sampled measurement distributions.
+
+### Quantum Noise Comparison
+
+![Quantum noise comparison](docs/images/Noise_Comparison.png)
+
+This simulation explores how gate noise and readout errors affect
+Grover's search. With three qubits and 4,096 shots, the marked state
+`010` appears in approximately 93.5% of noiseless measurements and
+16.3% of measurements with the selected noise settings.
+
+### Guided Investigations
+
+![Scenario 06 investigation](docs/images/Guided_Investigation.png)
+
+The investigation mode presents learners with a problem that requires
+adjusting simulation parameters and identifying the cause. Scenario 06
+asks learners to configure a search across 16 possible records.
+Progressive hints, undo, and answer reveal support experimentation.
+
+### Interactive Lab Tutorial
+
+![Reading simulation outcomes tutorial](docs/images/Interactive_Tutorial.png)
+
+The Lab Tutorial explains the concepts behind the simulation controls
+and measurement results. This example helps learners interpret the
+difference between outcomes collected with and without simulated noise.
+
 ## License
 
 The project's original code is available under the [MIT License](LICENSE).
