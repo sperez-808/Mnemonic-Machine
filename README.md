@@ -1,72 +1,113 @@
 # Mnemonic-Machine
 
-Mnemonic-Machine is an interactive learning environment for studying quantum algorithms and noise. It connects circuit operations to measurement outcomes through visual simulation, adjustable parameters, guided explanations, and structured investigations, helping learners relate formal concepts to experimental results.
+Mnemonic-Machine is an interactive laboratory for exploring Grover's search algorithm and the effects of simulated quantum noise. Mnemonic Studio pairs a Unity interface with a Python and Qiskit Aer backend, allowing learners to explore circuit operations, adjust parameters, compare measurement outcomes, and complete guided investigations.
 
-## Project direction
+## Features
 
-- **Unity (C#):** interactive circuit view, step-by-step animation, controls, and guided investigations.
-- **Python and Qiskit:** quantum circuit construction and ideal/noisy simulation.
-- **First learning slice:** run Grover's search with a selectable marked state, adjustable gate-noise rates, and shot count; compare ideal and noisy measurement results.
+- **Quantum search** — Explore two- to four-qubit searches with selectable marked states.
+- **Circuit walkthrough** — Examine preparation, oracle, diffusion, and measurement.
+- **Simulation controls** — Adjust Grover iterations, gate noise, readout errors, and measurement shots.
+- **Simulation outcomes** — Compare results with and without simulated noise.
+- **Interactive tutorials** — Learn fundamental concepts through an introduction and an accessible reference guide.
+- **Investigations** — Complete ten scenarios with hints, undo, answer reveal, and saved progress.
 
-The Unity interface is planned; the first implementation is the reusable Python simulation core in `backend/`.
+## Technologies
 
-## Run the current simulator
+- Unity 6
+- C#
+- Python
+- Qiskit
+- Qiskit Aer
+
+## Getting Started
+
+The Unity-to-Python integration currently runs in the **macOS Unity Editor**.
+
+### 1. Set up Python
+
+From the repository root, run
 
 ```bash
-cd backend
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-python -m mnemonic_machine --target 11 --shots 1024 --one-qubit-error 0.01 --two-qubit-error 0.05
-```
-
-The command prints a JSON result containing the circuit, ideal and noisy counts, and measured probabilities.
-
-# Studio investigations
-
-Open `Mnemonic-Studio` in Unity 6000.6.10f1 and open
-`Assets/QuantumLab.unity`. Press Play. The interface is created at runtime.
-
-The circuit advances manually through four stages. Exit circuit after viewing
-all four stages to browse investigations. The results remain visible below the
-scenario. Expand results from the circuit view to use the full right panel.
-
-Start a case, adjust the simulation settings, run the simulation, and select a
-cause before submitting a conclusion. The fourth hint reveals the solution.
-A case requires a current simulation result and the relevant settings to meet
-its objective. Reset case restores its starting conditions. Tutorial pages
-explain the controls and circuit concepts.
-
-## Local simulator
-
-The current integration runs Python from the macOS Unity Editor. From the
-repository root, create the environment if it does not already exist.
-
-```sh
 cd Backend
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python -m unittest discover -s tests -v
+```
+
+### 2. Test the simulator
+
+```bash
 python -m Core_Mechanics --target 111 --iterations 2 --shots 1024 --readout-error 0.02
 ```
 
-The simulator supports two to four qubits, one marked state, one to eight
-iterations, depolarizing gate noise, and symmetric independent readout errors.
-For three and four qubits, Qiskit decomposes multi-qubit gates into the
-simulation basis before applying noise. Noise values are depolarizing strengths,
-not calibrated hardware gate infidelities. Outcomes are finite-shot estimates.
+The command returns JSON containing the circuit, measurement counts, and estimated probabilities.
 
-The circuit panel is a schematic of the four conceptual stages. The oracle and
-diffuser act on the register, and the selected iteration count repeats both.
-The animation highlights the selected stage. It does not display amplitudes
-or the decomposed gate sequence.
+### 3. Open Mnemonic Studio
 
-Four investigations cover gate noise, excessive iterations, readout errors,
-and sampling uncertainty. Completion is session-local and resets when Play
-mode ends. Results depend on sampling, so runs near a threshold can vary.
+1. Open Unity Hub.
+2. Add the `Mnemonic-Studio` folder as a project.
+3. Open the project using Unity `6000.6.10f1`.
+4. Open `Assets/QuantumLab.unity`.
+5. Press **Play**.
+6. Select **Run simulation**.
 
+Unity expects the Python interpreter at `Backend/.venv/bin/python`.
 
-# License
+## Project Structure
 
-The project's original code is available under the MIT License. Third-party packages and any future assets retain their own licenses.
+```text
+Mnemonic-Machine/
+├── Backend/
+│   ├── Core_Mechanics/
+│   │   ├── __init__.py
+│   │   ├── __main__.py
+│   │   └── grover_simulation.py
+│   ├── tests/
+│   │   └── test_grover.py
+│   └── requirements.txt
+├── Mnemonic-Studio/
+│   ├── Assets/
+│   │   ├── QuantumLab.unity
+│   │   └── QuantumLabController.cs
+│   ├── Packages/
+│   └── ProjectSettings/
+├── STUDIO_SCENARIOS.md
+├── LICENSE
+└── README.md
+```
+
+## Testing
+
+From the `Backend` directory with the virtual environment activated, run
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+The tests cover marked-state selection, iteration behavior, noise effects, output distributions, and input validation.
+
+## Simulation Model
+
+The backend supports one marked state, two to four qubits, and adjustable Grover iterations.
+
+Each Grover iteration applies the oracle followed by the diffuser. Measurement occurs after the selected number of iterations.
+
+The simulator supports depolarizing gate noise and independent symmetric readout errors. Both outcome columns use finite-shot measurements, so estimated probabilities can fluctuate between runs.
+
+## Limitations
+
+- The Studio currently supports Grover's search algorithm.
+- The circuit visualization represents conceptual stages rather than every decomposed gate.
+- Noise settings represent simulated error parameters rather than calibrated hardware measurements.
+- The standalone Unity application does not launch the Python backend.
+- The current Python integration requires the macOS Unity Editor.
+
+## Documentation
+
+See [Studio Investigations](STUDIO_SCENARIOS.md) for tutorials, controls, and scenario instructions.
+
+## License
+
+The project's original code is available under the [MIT License](LICENSE).
+
+Third-party packages retain their respective licenses.
