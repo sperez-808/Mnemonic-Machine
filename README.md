@@ -19,6 +19,12 @@ Mnemonic-Machine is an interactive laboratory for exploring Grover's search algo
 - Qiskit
 - Qiskit Aer
 
+## Documentation
+
+- [Studio Guide](Studio_Scenarios.md)
+- [System Architecture](docs/architecture.md)
+- [Simulation Methodology](docs/methodology.md) (Mathematical foundations, noise modeling, experimental procedures, and evaluation metrics)
+
 ## Getting Started
 
 The Unity-to-Python integration currently runs in the **macOS Unity Editor**.
@@ -101,11 +107,6 @@ The simulator supports depolarizing gate noise and independent symmetric readout
 - Noise settings represent simulated error parameters rather than calibrated hardware measurements.
 - The standalone Unity application does not launch the Python backend.
 - The current Python integration requires the macOS Unity Editor.
-
-## Documentation
-
-- [Studio Guide](Studio_Scenarios.md)
-- [System Architecture](docs/architecture.md)
 
 ## Mnemonic Studio Gallery
 
