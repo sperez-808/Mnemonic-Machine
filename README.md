@@ -71,7 +71,7 @@ Mnemonic-Machine/
 │   │   └── QuantumLabController.cs
 │   ├── Packages/
 │   └── ProjectSettings/
-├── STUDIO_SCENARIOS.md
+├── Studio_Scenarios.md
 ├── LICENSE
 └── README.md
 ```
