@@ -52,4 +52,4 @@ While the concept, feature selection, and educational direction of Mnemonic-Mach
 
 These resources informed the technical development of Mnemonic-Machine. The project's specific combination of interactive simulation, guided tutorials, investigative scenarios, and adjustable experimental settings reflects my original project direction.
 
-Please refer to this project's [Methodology](docs/methodology.md) for further information on the resources.
+Please refer to this project's [Methodology](methodology.md) for further information on the resources.
