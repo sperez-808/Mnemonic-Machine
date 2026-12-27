@@ -104,7 +104,8 @@ The simulator supports depolarizing gate noise and independent symmetric readout
 
 ## Documentation
 
-See [Studio Investigations](STUDIO_SCENARIOS.md) for tutorials, controls, and scenario instructions.
+- [Studio Guide](Studio_Scenarios.md)
+- [System Architecture](docs/architecture.md)
 
 ## Mnemonic Studio Gallery
 
