@@ -24,6 +24,7 @@ Mnemonic-Machine is an interactive laboratory for exploring Grover's search algo
 - [Studio Guide](Studio_Scenarios.md)
 - [System Architecture](docs/architecture.md)
 - [Simulation Methodology](docs/methodology.md) (Mathematical foundations, noise modeling, experimental procedures, and evaluation metrics)
+- [Experimental Study](docs/experiments.md) (Research questions, hypotheses, controlled experiments, data collection, and analysis procedures)
 
 ## Getting Started
 
