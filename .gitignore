@@ -5,3 +5,37 @@ __pycache__/
 venv/
 .env
 !.env.example
+
+# macOS
+.DS_Store
+
+# Unity-generated directories
+Mnemonic-Studio/[Ll]ibrary/
+Mnemonic-Studio/[Tt]emp/
+Mnemonic-Studio/[Oo]bj/
+Mnemonic-Studio/[Bb]uild/
+Mnemonic-Studio/[Bb]uilds/
+Mnemonic-Studio/[Ll]ogs/
+Mnemonic-Studio/[Uu]ser[Ss]ettings/
+
+# Unity-generated files
+*.csproj
+*.sln
+*.slnx
+*.user
+*.suo
+*.pidb
+*.pdb
+*.mdb
+*.log
+*.tmp
+
+# Editors
+.vs/
+.idea/
+
+# Generated builds
+*.app
+*.apk
+*.aab
+*.unitypackage
